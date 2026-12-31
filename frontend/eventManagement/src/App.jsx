@@ -7,7 +7,7 @@ import {
     Navigate,
     Outlet
 } from "react-router-dom";
-
+import Signup from "./pages/Signup";
 import AdminRoute from "./routes/AdminRoute";
 import ParticipantRoute from "./routes/ParticipantRoute";
 
@@ -52,6 +52,8 @@ function App() {
 
                 {/* Login */}
                 <Route path="/" element={<Login />} />
+                
+                <Route path="/signup" element={<Signup />} />
 
                 {/* Protected application pages */}
                 <Route element={<ProtectedLayout />}>

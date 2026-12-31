@@ -53,3 +53,57 @@ exports.login = async (req, res) => {
         });
     }
 };
+
+exports.register = async (req, res) => {
+    try {
+        const { name, email, password } = req.body;
+
+        // Validate fields
+        if (!name || !email || !password) {
+            return res.status(400).json({
+                message: "Please fill all fields"
+            });
+        }
+
+        if (password.length < 8) {
+            return res.status(400).json({
+                message: "Password must be at least 8 characters"
+            });
+        }
+
+        const normalizedEmail = email.toLowerCase().trim();
+
+        // Check existing user
+        const existingUser = await User.findOne({
+            email: normalizedEmail
+        });
+
+        if (existingUser) {
+            return res.status(400).json({
+                message: "Email already registered"
+            });
+        }
+
+        // Hash password
+        const hashedPassword = await bcrypt.hash(password, 12);
+
+        // Always create participant accounts
+        const user = await User.create({
+            name: name.trim(),
+            email: normalizedEmail,
+            password: hashedPassword,
+            role: "participant"
+        });
+
+        res.status(201).json({
+            message: "Participant account created successfully"
+        });
+
+    } catch (error) {
+        console.error("Registration error:", error);
+
+        res.status(500).json({
+            message: "Unable to create account"
+        });
+    }
+};

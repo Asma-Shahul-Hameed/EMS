@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate , Link } from "react-router-dom";
 import api from "../api";
 
 function Login() {
@@ -92,6 +92,10 @@ function Login() {
                     </button>
 
                 </form>
+                <p>
+                        Don't have an account?{" "}
+                        <Link to="/signup">Create Participant Account</Link>
+                </p>
             </div>
         </div>
     );
