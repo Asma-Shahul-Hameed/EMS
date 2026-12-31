@@ -12,26 +12,45 @@ const {
 } = require("../controllers/eventController");
 
 const protect = require("../middleware/authMiddleware");
+const authorizeRoles = require("../middleware/roleMiddleware");
 const upload = require("../middleware/upload");
+
+// Admin and participants can view events
 router.get("/", protect, getEvents);
-router.get("/dashboard", protect, getDashboard);
 
-// Public event details
-router.get("/:id", getEventById);
+// Only admin can access admin dashboard data
+router.get(
+    "/dashboard",
+    protect,
+    authorizeRoles("admin"),
+    getDashboard
+);
 
-// Admin-only operations
-router.post("/", protect, upload.single("image"), createEvent);
-router.put("/:id", protect, upload.single("image"), updateEvent);
-router.delete("/:id", protect, deleteEvent);router.get("/", protect, getEvents);
-router.get("/dashboard", protect, getDashboard);
+// View individual event details
+router.get("/:id", protect, getEventById);
 
-// Public event details
-router.get("/:id", getEventById);
+// Admin-only event management
+router.post(
+    "/",
+    protect,
+    authorizeRoles("admin"),
+    upload.single("image"),
+    createEvent
+);
 
-// Admin-only operations
-router.post("/", protect, upload.single("image"), createEvent);
-router.put("/:id", protect, upload.single("image"), updateEvent);
-router.delete("/:id", protect, deleteEvent);
+router.put(
+    "/:id",
+    protect,
+    authorizeRoles("admin"),
+    upload.single("image"),
+    updateEvent
+);
 
+router.delete(
+    "/:id",
+    protect,
+    authorizeRoles("admin"),
+    deleteEvent
+);
 
 module.exports = router;

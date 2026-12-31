@@ -15,7 +15,12 @@ const userSchema = new mongoose.Schema({
     password: {
         type: String,
         required: true
-    }
+    },
+    role: {
+    type: String,
+    enum: ["admin", "participant"],
+    default: "participant"
+}
 }, { timestamps: true });
 
 module.exports = mongoose.models.User || mongoose.model("User", userSchema);

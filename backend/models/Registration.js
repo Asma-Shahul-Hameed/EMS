@@ -20,6 +20,11 @@ const registrationSchema = new mongoose.Schema({
         ref: "Event",
         required: true
     },
+    participant: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true
+    },
     registrationDate: {
         type: Date,
         default: Date.now

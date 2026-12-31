@@ -2,6 +2,11 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import api from "../api";
+import { useNavigate } from "react-router-dom";
+
+
+
+
 
 function EventRegistration() {
     const { id } = useParams();
@@ -15,6 +20,7 @@ function EventRegistration() {
         email: "",
         phone: ""
     });
+    const navigate = useNavigate();
 
     useEffect(() => {
         api.get(`/events/${id}`)
@@ -101,7 +107,10 @@ function EventRegistration() {
                 />
 
                 <button type="submit">Submit Registration</button>
-
+                <button onClick={() => navigate("/")}>
+    Back to Dashboard
+</button>
+                
             </form>
         </div>
     );

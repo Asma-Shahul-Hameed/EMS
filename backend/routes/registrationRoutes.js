@@ -4,12 +4,35 @@ const router = express.Router();
 
 const {
     createRegistration,
-    getRegistrations
+    getRegistrations,
+    getMyRegistrations
 } = require("../controllers/registrationController");
 
 const protect = require("../middleware/authMiddleware");
+const authorizeRoles = require("../middleware/roleMiddleware");
 
-router.post("/", createRegistration);
-router.get("/", protect, getRegistrations);
+// Participant registration
+router.post(
+    "/",
+    protect,
+    authorizeRoles("participant"),
+    createRegistration
+);
+
+// Admin: All registrations
+router.get(
+    "/",
+    protect,
+    authorizeRoles("admin"),
+    getRegistrations
+);
+
+// Participant: Own registrations only
+router.get(
+    "/my-registrations",
+    protect,
+    authorizeRoles("participant"),
+    getMyRegistrations
+);
 
 module.exports = router;

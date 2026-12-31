@@ -8,6 +8,9 @@ import {
     Outlet
 } from "react-router-dom";
 
+import AdminRoute from "./routes/AdminRoute";
+import ParticipantRoute from "./routes/ParticipantRoute";
+
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import CreateEvent from "./pages/CreateEvent";
@@ -47,23 +50,16 @@ function App() {
         <BrowserRouter>
             <Routes>
 
+                {/* Login */}
                 <Route path="/" element={<Login />} />
 
-                <Route
-                    path="/register/:id"
-                    element={<EventRegistration />}
-                />
-
+                {/* Protected application pages */}
                 <Route element={<ProtectedLayout />}>
 
+                    {/* Both admin and participant */}
                     <Route
                         path="/dashboard"
                         element={<Dashboard />}
-                    />
-
-                    <Route
-                        path="/create-event"
-                        element={<CreateEvent />}
                     />
 
                     <Route
@@ -76,18 +72,40 @@ function App() {
                         element={<EventDetails />}
                     />
 
-                    <Route
-                        path="/registrations"
-                        element={<RegistrationList />}
-                    />
+                    {/* Participant-only registration */}
+                    <Route element={<ParticipantRoute />}>
+                        <Route
+                            path="/register/:id"
+                            element={<EventRegistration />}
+                        />
 
-                    <Route
-                        path="/reports"
-                        element={<Reports />}
-                    />
+                        <Route
+                            path="/my-registrations"
+                            element={<RegistrationList />}
+                        />
+                    </Route>
+
+                    {/* Admin-only pages */}
+                    <Route element={<AdminRoute />}>
+                        <Route
+                            path="/create-event"
+                            element={<CreateEvent />}
+                        />
+
+                        <Route
+                            path="/registrations"
+                            element={<RegistrationList />}
+                        />
+
+                        <Route
+                            path="/reports"
+                            element={<Reports />}
+                        />
+                    </Route>
 
                 </Route>
 
+                {/* Invalid routes */}
                 <Route
                     path="*"
                     element={<Navigate to="/" replace />}
