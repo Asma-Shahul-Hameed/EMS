@@ -13,7 +13,11 @@ const app = express();
 connectDB();
 
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: [
+        "http://localhost:5173",
+        "https://ems-1-eqj2.onrender.com"
+    ],
+    credentials: true
 }));
 
 app.use(express.json());
